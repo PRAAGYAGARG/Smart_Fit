@@ -1,0 +1,41 @@
+server:
+  port: ${PORT:8083}
+
+spring:
+  application:
+    name: ai-service
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://localhost:27017/smartfit_ai}
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    consumer:
+      group-id: activity-processor-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: "*"
+        spring.json.use.type.headers: false
+        spring.json.value.default.type: com.smartfit.aiservice.model.ActivityEvent
+
+kafka:
+  topic:
+    name: activity-events
+
+gemini:
+  api:
+    url: ${GEMINI_API_URL:https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent}
+    key: ${GEMINI_API_KEY:}
+
+eureka:
+  instance:
+    hostname: ${SERVICE_HOSTNAME:${RENDER_EXTERNAL_HOSTNAME:localhost}}
+    prefer-ip-address: ${EUREKA_PREFER_IP:true}
+    ip-address: ${SERVICE_IP:127.0.0.1}
+    secure-port-enabled: ${EUREKA_SECURE_PORT_ENABLED:false}
+    non-secure-port-enabled: ${EUREKA_NON_SECURE_PORT_ENABLED:true}
+    secure-port: 443
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URL:${EUREKA_SCHEME:http}://${EUREKA_HOST:localhost:8761}/eureka/}

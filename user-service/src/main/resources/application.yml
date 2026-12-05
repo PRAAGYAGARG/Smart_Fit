@@ -1,0 +1,38 @@
+server:
+  port: ${PORT:8081}
+
+spring:
+  application:
+    name: user-service
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://${POSTGRES_HOST:localhost}:${POSTGRES_PORT:5432}/${POSTGRES_DB:smartfit_users}}
+    username: ${POSTGRES_USER:smartfit}
+    password: ${POSTGRES_PASSWORD:smartfit_pass}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+
+eureka:
+  instance:
+    hostname: ${SERVICE_HOSTNAME:${RENDER_EXTERNAL_HOSTNAME:localhost}}
+    prefer-ip-address: ${EUREKA_PREFER_IP:true}
+    ip-address: ${SERVICE_IP:127.0.0.1}
+    secure-port-enabled: ${EUREKA_SECURE_PORT_ENABLED:false}
+    non-secure-port-enabled: ${EUREKA_NON_SECURE_PORT_ENABLED:true}
+    secure-port: 443
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URL:${EUREKA_SCHEME:http}://${EUREKA_HOST:localhost:8761}/eureka/}
+
+jwt:
+  secret: ${JWT_SECRET:SmartFitSuperSecretKeyForHMACSHA256TokenSigning2026SecureKey99}
+  access-expiration-ms: 900000
+  refresh-expiration-days: 7
+  cookie-secure: ${COOKIE_SECURE:false}
+  cookie-same-site: ${COOKIE_SAME_SITE:Strict}

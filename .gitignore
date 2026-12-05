@@ -1,0 +1,34 @@
+# Build reference (local only - never commit)
+Build.pdf
+
+# Compiled & build outputs
+target/
+build/
+dist/
+out/
+*.jar
+*.war
+*.class
+
+# Node / Frontend
+node_modules/
+.vite/
+frontend/dist/
+frontend/.env.local
+
+# Logs & temp
+*.log
+logs/
+tmp/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Environment secrets
+.env
+.env.*
+!.env.example

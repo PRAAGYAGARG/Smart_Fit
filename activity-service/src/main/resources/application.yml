@@ -1,0 +1,32 @@
+server:
+  port: ${PORT:8082}
+
+spring:
+  application:
+    name: activity-service
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://localhost:27017/smartfit_activity}
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      properties:
+        spring.json.add.type.headers: false
+
+kafka:
+  topic:
+    name: activity-events
+
+eureka:
+  instance:
+    hostname: ${SERVICE_HOSTNAME:${RENDER_EXTERNAL_HOSTNAME:localhost}}
+    prefer-ip-address: ${EUREKA_PREFER_IP:true}
+    ip-address: ${SERVICE_IP:127.0.0.1}
+    secure-port-enabled: ${EUREKA_SECURE_PORT_ENABLED:false}
+    non-secure-port-enabled: ${EUREKA_NON_SECURE_PORT_ENABLED:true}
+    secure-port: 443
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URL:${EUREKA_SCHEME:http}://${EUREKA_HOST:localhost:8761}/eureka/}

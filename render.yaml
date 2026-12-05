@@ -1,0 +1,153 @@
+databases:
+  - name: smartfit-postgres
+    plan: free
+    databaseName: smartfit_users
+    user: smartfit
+
+services:
+  - type: web
+    name: smartfit-eureka-server
+    runtime: docker
+    plan: free
+    dockerfilePath: ./eureka-server/Dockerfile
+    dockerContext: .
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: PORT
+        value: "8761"
+
+  - type: web
+    name: smartfit-user-service
+    runtime: docker
+    plan: free
+    dockerfilePath: ./user-service/Dockerfile
+    dockerContext: .
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: PORT
+        value: "8081"
+      - key: EUREKA_SCHEME
+        value: https
+      - key: EUREKA_HOST
+        value: smartfit-eureka-server.onrender.com
+      - key: EUREKA_PREFER_IP
+        value: "false"
+      - key: EUREKA_SECURE_PORT_ENABLED
+        value: "true"
+      - key: EUREKA_NON_SECURE_PORT_ENABLED
+        value: "false"
+      - key: POSTGRES_HOST
+        fromDatabase:
+          name: smartfit-postgres
+          property: host
+      - key: POSTGRES_PORT
+        fromDatabase:
+          name: smartfit-postgres
+          property: port
+      - key: POSTGRES_DB
+        fromDatabase:
+          name: smartfit-postgres
+          property: database
+      - key: POSTGRES_USER
+        fromDatabase:
+          name: smartfit-postgres
+          property: user
+      - key: POSTGRES_PASSWORD
+        fromDatabase:
+          name: smartfit-postgres
+          property: password
+      - key: JWT_SECRET
+        sync: false
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: COOKIE_SAME_SITE
+        value: None
+
+  - type: web
+    name: smartfit-activity-service
+    runtime: docker
+    plan: free
+    dockerfilePath: ./activity-service/Dockerfile
+    dockerContext: .
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: PORT
+        value: "8082"
+      - key: EUREKA_SCHEME
+        value: https
+      - key: EUREKA_HOST
+        value: smartfit-eureka-server.onrender.com
+      - key: EUREKA_PREFER_IP
+        value: "false"
+      - key: EUREKA_SECURE_PORT_ENABLED
+        value: "true"
+      - key: EUREKA_NON_SECURE_PORT_ENABLED
+        value: "false"
+      - key: MONGODB_URI
+        sync: false
+      - key: KAFKA_BOOTSTRAP_SERVERS
+        sync: false
+      - key: SPRING_KAFKA_PROPERTIES_SECURITY_PROTOCOL
+        value: SASL_SSL
+      - key: SPRING_KAFKA_PROPERTIES_SASL_MECHANISM
+        value: SCRAM-SHA-256
+      - key: SPRING_KAFKA_PROPERTIES_SASL_JAAS_CONFIG
+        sync: false
+
+  - type: web
+    name: smartfit-ai-service
+    runtime: docker
+    plan: free
+    dockerfilePath: ./ai-service/Dockerfile
+    dockerContext: .
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: PORT
+        value: "8083"
+      - key: EUREKA_SCHEME
+        value: https
+      - key: EUREKA_HOST
+        value: smartfit-eureka-server.onrender.com
+      - key: EUREKA_PREFER_IP
+        value: "false"
+      - key: EUREKA_SECURE_PORT_ENABLED
+        value: "true"
+      - key: EUREKA_NON_SECURE_PORT_ENABLED
+        value: "false"
+      - key: MONGODB_URI
+        sync: false
+      - key: KAFKA_BOOTSTRAP_SERVERS
+        sync: false
+      - key: SPRING_KAFKA_PROPERTIES_SECURITY_PROTOCOL
+        value: SASL_SSL
+      - key: SPRING_KAFKA_PROPERTIES_SASL_MECHANISM
+        value: SCRAM-SHA-256
+      - key: SPRING_KAFKA_PROPERTIES_SASL_JAAS_CONFIG
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+
+  - type: web
+    name: smartfit-api-gateway
+    runtime: docker
+    plan: free
+    dockerfilePath: ./api-gateway/Dockerfile
+    dockerContext: .
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: PORT
+        value: "8080"
+      - key: EUREKA_SCHEME
+        value: https
+      - key: EUREKA_HOST
+        value: smartfit-eureka-server.onrender.com
+      - key: EUREKA_PREFER_IP
+        value: "false"
+      - key: EUREKA_SECURE_PORT_ENABLED
+        value: "true"
+      - key: EUREKA_NON_SECURE_PORT_ENABLED
+        value: "false"
+      - key: FRONTEND_URL
+        value: https://smartfit-ivory.vercel.app
+      - key: JWT_SECRET
+        sync: false
